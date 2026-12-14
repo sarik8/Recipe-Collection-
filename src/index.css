@@ -62,3 +62,115 @@ button {
   text-align: center;
   color: #52606d;
 }
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #1f2933;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.site-header {
+  background: #7c2d12;
+  color: #fff;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.site-header__brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  border-bottom-color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+main {
+  min-height: 60vh;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.site-footer {
+  padding: 1rem 0;
+  background: #e7e5df;
+  color: #3e4c59;
+  font-size: 0.9rem;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.recipe-card {
+  padding: 1rem;
+  border: 1px solid #d9d9d2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.recipe-card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.recipe-card a {
+  color: #9a3412;
+}
+
+.recipe-card__meta {
+  margin: 0;
+  color: #52606d;
+  font-size: 0.9rem;
+}
+
+.recipe-card__badge {
+  margin: 0.5rem 0 0;
+  color: #92400e;
+  font-size: 0.85rem;
+}

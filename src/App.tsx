@@ -1,23 +1,22 @@
-import { useEffect, useState } from 'react';
-import { getRecipes } from './services/recipeService';
-import type { Recipe } from './types/recipe';
+import { Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
+import HomePage from './pages/HomePage';
+import RecipesPage from './pages/RecipesPage';
+import RecipeDetailPage from './pages/RecipeDetailPage';
+import LoginPage from './pages/LoginPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    getRecipes()
-      .then(setRecipes)
-      .catch((e: Error) => setError(e.message));
-  }, []);
-
-  if (error) return <p>{error}</p>;
   return (
-    <>
-      <h1>Recipe Collection</h1>
-      <p>Loaded {recipes.length} recipes</p>
-    </>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/recipes" element={<RecipesPage />} />
+        <Route path="/recipes/:id" element={<RecipeDetailPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
 
