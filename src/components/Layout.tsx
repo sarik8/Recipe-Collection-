@@ -1,0 +1,41 @@
+import { NavLink, Outlet } from 'react-router-dom';
+
+function Layout() {
+  return (
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
+      <header className="site-header">
+        <div className="container site-header__inner">
+          <span className="site-header__brand">Recipe Collection</span>
+          <nav aria-label="Main navigation">
+            <ul className="nav-list">
+              <li>
+                <NavLink to="/" end>
+                  Home
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/recipes">Recipes</NavLink>
+              </li>
+              <li>
+                <NavLink to="/login">Login</NavLink>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+      <main id="main-content" className="container">
+        <Outlet />
+      </main>
+      <footer className="site-footer">
+        <div className="container">
+          <p>Recipe Collection · Changes are not saved after a page refresh.</p>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+export default Layout;
