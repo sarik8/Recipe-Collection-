@@ -13,5 +13,4 @@ export interface Recipe {
   isFavourite: boolean;
 }
 
-// What a form submits: a recipe without an id (the service assigns it)
 export type RecipeInput = Omit<Recipe, 'id'>;
