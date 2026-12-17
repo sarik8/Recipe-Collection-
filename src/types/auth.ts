@@ -6,5 +6,5 @@ export interface AuthUser {
 export interface AuthSession {
   token: string;
   user: AuthUser;
-  expiresAt: number; // milliseconds since 1970, like Date.now()
+  expiresAt: number;
 }
