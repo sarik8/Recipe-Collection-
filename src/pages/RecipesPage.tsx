@@ -5,11 +5,13 @@ import ErrorMessage from '../components/ErrorMessage';
 import EmptyState from '../components/EmptyState';
 import RecipeCard from '../components/RecipeCard';
 import Notice from '../components/Notice';
+import { selectIsAuthenticated, useAuthStore } from '../store/authStore';
 
 function RecipesPage() {
   const { recipes, loading, error, reload } = useRecipes();
   const location = useLocation();
   const notice = (location.state as { notice?: string } | null)?.notice;
+  const isAuthenticated = useAuthStore(selectIsAuthenticated);
 
   return (
     <section>
@@ -34,6 +36,13 @@ function RecipesPage() {
           {recipes.map((recipe) => (
             <RecipeCard key={recipe.id} recipe={recipe} />
           ))}
+        </div>
+      )}
+      {isAuthenticated && (
+        <div className="form-actions">
+          <Link to="/recipes/favourites" className="button button--secondary">
+            View favourites
+          </Link>
         </div>
       )}
     </section>
