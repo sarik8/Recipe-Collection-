@@ -1,6 +1,17 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { selectIsAuthenticated, useAuthStore } from '../store/authStore';
 
 function Layout() {
+  const isAuthenticated = useAuthStore(selectIsAuthenticated);
+  const user = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -19,9 +30,20 @@ function Layout() {
               <li>
                 <NavLink to="/recipes">Recipes</NavLink>
               </li>
-              <li>
-                <NavLink to="/login">Login</NavLink>
-              </li>
+              {isAuthenticated ? (
+                <>
+                  <li className="nav-user">Signed in as {user?.displayName}</li>
+                  <li>
+                    <button type="button" className="nav-button" onClick={handleLogout}>
+                      Log out
+                    </button>
+                  </li>
+                </>
+              ) : (
+                <li>
+                  <NavLink to="/login">Login</NavLink>
+                </li>
+              )}
             </ul>
           </nav>
         </div>
