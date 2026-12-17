@@ -4,12 +4,15 @@ import { getRecipeById } from '../services/recipeService';
 import type { Recipe } from '../types/recipe';
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
+import { selectIsAuthenticated, useAuthStore } from '../store/authStore';
 
 function RecipeDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const isAuthenticated = useAuthStore(selectIsAuthenticated);
+  
 
   useEffect(() => {
     const recipeId = Number(id);
@@ -31,6 +34,14 @@ function RecipeDetailPage() {
       <p>
         <Link to="/recipes">← Back to recipes</Link>
       </p>
+      <div className="page-heading">
+        <h1>All recipes</h1>
+          {isAuthenticated && (
+            <Link to="/recipes/new" className="button">
+            Add recipe
+            </Link>
+          )}
+      </div>
       {loading && <Loader message="Loading recipe..." />}
       {error && <ErrorMessage message={error} />}
       {!loading && !error && recipe && (
@@ -49,9 +60,18 @@ function RecipeDetailPage() {
           <h2>Instructions</h2>
           <p>{recipe.instructions}</p>
         </article>
+        
+      )}
+      {isAuthenticated && !loading && !error && recipe && (
+        <p>
+          <Link to={`/recipes/${recipe.id}/edit`} className="button">
+            Edit recipe
+          </Link>
+        </p>
       )}
     </section>
   );
+  
 }
 
 export default RecipeDetailPage;
