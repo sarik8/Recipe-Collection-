@@ -1,5 +1,8 @@
-export type RecipeCategory = 'Breakfast' | 'Lunch' | 'Dinner' | 'Dessert' | 'Snack';
-export type RecipeDifficulty = 'Easy' | 'Medium' | 'Hard';
+export const RECIPE_CATEGORIES = ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Snack'] as const;
+export const RECIPE_DIFFICULTIES = ['Easy', 'Medium', 'Hard'] as const;
+
+export type RecipeCategory = (typeof RECIPE_CATEGORIES)[number];
+export type RecipeDifficulty = (typeof RECIPE_DIFFICULTIES)[number];
 
 export interface Recipe {
   id: number;

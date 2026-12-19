@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import type { RecipeCategory, RecipeDifficulty } from '../types/recipe';
+import { RECIPE_CATEGORIES, RECIPE_DIFFICULTIES } from '../types/recipe';
 import { toRecipeData, validateRecipe } from '../utils/validateRecipe';
 import type { RecipeFormData, RecipeFormValues } from '../utils/validateRecipe';
 import FormField from './FormField';
 import ErrorMessage from './ErrorMessage';
 
-const CATEGORIES: RecipeCategory[] = ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Snack'];
-const DIFFICULTIES: RecipeDifficulty[] = ['Easy', 'Medium', 'Hard'];
+
 
 const emptyValues: RecipeFormValues = {
   title: '',
@@ -80,7 +79,7 @@ function RecipeForm({ initialValues = emptyValues, submitLabel, cancelTo, onSubm
 
       <FormField id="category" label="Category">
         <select id="category" value={values.category} onChange={handleChange('category')}>
-          {CATEGORIES.map((category) => (
+          {RECIPE_CATEGORIES.map((category) => (
             <option key={category} value={category}>
               {category}
             </option>
@@ -90,7 +89,7 @@ function RecipeForm({ initialValues = emptyValues, submitLabel, cancelTo, onSubm
 
       <FormField id="difficulty" label="Difficulty">
         <select id="difficulty" value={values.difficulty} onChange={handleChange('difficulty')}>
-          {DIFFICULTIES.map((difficulty) => (
+          {RECIPE_DIFFICULTIES.map((difficulty) => (
             <option key={difficulty} value={difficulty}>
               {difficulty}
             </option>
