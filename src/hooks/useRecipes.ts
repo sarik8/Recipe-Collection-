@@ -1,24 +1,20 @@
-import { useCallback, useEffect, useState } from 'react';
-import { getRecipes } from '../services/recipeService';
-import type { Recipe } from '../types/recipe';
+import { useEffect } from 'react';
+import { useRecipeStore } from '../store/recipeStore';
 
 export function useRecipes() {
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const load = useCallback(() => {
-    setLoading(true);
-    setError(null);
-    getRecipes()
-      .then(setRecipes)
-      .catch((e: Error) => setError(e.message))
-      .finally(() => setLoading(false));
-  }, []);
+  const recipes = useRecipeStore((state) => state.recipes);
+  const status = useRecipeStore((state) => state.status);
+  const error = useRecipeStore((state) => state.error);
+  const fetchRecipes = useRecipeStore((state) => state.fetchRecipes);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    void fetchRecipes();
+  }, [fetchRecipes]);
 
-  return { recipes, loading, error, reload: load };
+  return {
+    recipes,
+    loading: status === 'idle' || status === 'loading',
+    error: status === 'error' ? error : null,
+    reload: () => void fetchRecipes(true),
+  };
 }
