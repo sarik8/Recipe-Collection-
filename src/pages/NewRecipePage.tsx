@@ -1,13 +1,14 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { createRecipe } from '../services/recipeService';
+import { useRecipeStore } from '../store/recipeStore';
 import type { RecipeFormData } from '../utils/validateRecipe';
 import RecipeForm from '../components/RecipeForm';
 
 function NewRecipePage() {
   const navigate = useNavigate();
+  const addRecipe = useRecipeStore((state) => state.addRecipe);
 
   const handleSubmit = async (data: RecipeFormData) => {
-    const created = await createRecipe({ ...data, isFavourite: false });
+    const created = await addRecipe({ ...data, isFavourite: false });
     navigate(`/recipes/${created.id}`, { state: { notice: 'Recipe created.' } });
   };
 

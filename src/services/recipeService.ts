@@ -30,16 +30,6 @@ export async function getRecipes(): Promise<Recipe[]> {
   return [...data];
 }
 
-export async function getRecipeById(id: number): Promise<Recipe> {
-  await delay();
-  const data = await loadRecipes();
-  const recipe = data.find((r) => r.id === id);
-  if (!recipe) {
-    throw new Error('Recipe not found.');
-  }
-  return { ...recipe };
-}
-
 export async function createRecipe(input: RecipeInput): Promise<Recipe> {
   await delay();
   const data = await loadRecipes();

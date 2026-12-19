@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { getRecipeById, updateRecipe } from '../services/recipeService';
-import type { Recipe } from '../types/recipe';
+import { useRecipe } from '../hooks/useRecipe';
+import { useRecipeStore } from '../store/recipeStore';
 import { fromRecipe } from '../utils/validateRecipe';
 import type { RecipeFormData } from '../utils/validateRecipe';
 import RecipeForm from '../components/RecipeForm';
@@ -10,27 +9,14 @@ import ErrorMessage from '../components/ErrorMessage';
 
 function EditRecipePage() {
   const { id } = useParams<{ id: string }>();
+  const recipeId = Number(id);
   const navigate = useNavigate();
-  const [recipe, setRecipe] = useState<Recipe | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const recipeId = Number(id);
-    if (Number.isNaN(recipeId)) {
-      setError('Recipe not found.');
-      setLoading(false);
-      return;
-    }
-    getRecipeById(recipeId)
-      .then(setRecipe)
-      .catch((e: Error) => setError(e.message))
-      .finally(() => setLoading(false));
-  }, [id]);
+  const editRecipe = useRecipeStore((state) => state.editRecipe);
+  const { recipe, loading, error } = useRecipe(Number.isNaN(recipeId) ? null : recipeId);
 
   const handleSubmit = async (data: RecipeFormData) => {
     if (!recipe) return;
-    await updateRecipe(recipe.id, { ...data, isFavourite: recipe.isFavourite });
+    await editRecipe(recipe.id, { ...data, isFavourite: recipe.isFavourite });
     navigate(`/recipes/${recipe.id}`, { state: { notice: 'Recipe updated.' } });
   };
 
