@@ -69,7 +69,7 @@ function RecipesPage() {
           ) : (
             <div className="recipe-grid">
               {visibleRecipes.map((recipe) => (
-                <RecipeCard key={recipe.id} recipe={recipe} />
+                <RecipeCard key={recipe.id} recipe={recipe} headingLevel={2} />
               ))}
             </div>
           )}

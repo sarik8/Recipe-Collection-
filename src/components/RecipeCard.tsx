@@ -3,14 +3,17 @@ import type { Recipe } from '../types/recipe';
 
 interface RecipeCardProps {
   recipe: Recipe;
+  headingLevel?: 2 | 3;
 }
 
-function RecipeCard({ recipe }: RecipeCardProps) {
+function RecipeCard({ recipe, headingLevel = 3 }: RecipeCardProps) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
+
   return (
     <article className="recipe-card">
-      <h3>
+      <Heading>
         <Link to={`/recipes/${recipe.id}`}>{recipe.title}</Link>
-      </h3>
+      </Heading>
       <p className="recipe-card__meta">
         {recipe.category} · {recipe.difficulty} · {recipe.prepTimeMinutes} min
       </p>
