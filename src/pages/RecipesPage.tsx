@@ -10,8 +10,10 @@ import EmptyState from '../components/EmptyState';
 import RecipeCard from '../components/RecipeCard';
 import RecipeFilters from '../components/RecipeFilters';
 import Notice from '../components/Notice';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function RecipesPage() {
+  usePageTitle('Recipes');
   const { recipes, loading, error, reload } = useRecipes();
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
   const location = useLocation();

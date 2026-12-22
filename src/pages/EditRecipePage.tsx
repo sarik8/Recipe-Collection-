@@ -6,8 +6,10 @@ import type { RecipeFormData } from '../utils/validateRecipe';
 import RecipeForm from '../components/RecipeForm';
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function EditRecipePage() {
+  usePageTitle('Edit recipe');
   const { id } = useParams<{ id: string }>();
   const recipeId = Number(id);
   const navigate = useNavigate();

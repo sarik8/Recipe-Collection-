@@ -7,6 +7,7 @@ import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
 import ConfirmModal from '../components/ConfirmModal';
 import Notice from '../components/Notice';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function RecipeDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -16,6 +17,7 @@ function RecipeDetailPage() {
   const notice = (location.state as { notice?: string } | null)?.notice;
 
   const { recipe, loading, error } = useRecipe(Number.isNaN(recipeId) ? null : recipeId);
+  usePageTitle(recipe ? recipe.title : 'Recipe');
   const removeRecipe = useRecipeStore((state) => state.removeRecipe);
   const toggleFavourite = useRecipeStore((state) => state.toggleFavourite);
   const isAuthenticated = useAuthStore(selectIsAuthenticated);

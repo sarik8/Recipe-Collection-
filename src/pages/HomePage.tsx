@@ -4,8 +4,10 @@ import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
 import EmptyState from '../components/EmptyState';
 import RecipeCard from '../components/RecipeCard';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function HomePage() {
+  usePageTitle('Home');
   const { recipes, loading, error, reload } = useRecipes();
   const favourites = recipes.filter((r) => r.isFavourite).slice(0, 3);
 
@@ -32,6 +34,7 @@ function HomePage() {
       )}
     </section>
   );
+  
 }
 
 export default HomePage;

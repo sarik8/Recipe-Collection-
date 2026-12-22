@@ -2,8 +2,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useRecipeStore } from '../store/recipeStore';
 import type { RecipeFormData } from '../utils/validateRecipe';
 import RecipeForm from '../components/RecipeForm';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function NewRecipePage() {
+  usePageTitle('Add recipe');
   const navigate = useNavigate();
   const addRecipe = useRecipeStore((state) => state.addRecipe);
 

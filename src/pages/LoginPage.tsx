@@ -4,6 +4,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { selectIsAuthenticated, useAuthStore } from '../store/authStore';
 import FormField from '../components/FormField';
 import ErrorMessage from '../components/ErrorMessage';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 interface LoginErrors {
   username?: string;
@@ -11,6 +12,7 @@ interface LoginErrors {
 }
 
 function validateLogin(username: string, password: string): LoginErrors {
+  usePageTitle('Login');
   const errors: LoginErrors = {};
   if (username.trim().length === 0) {
     errors.username = 'Enter your username.';
