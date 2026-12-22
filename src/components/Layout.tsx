@@ -1,4 +1,5 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { selectIsAuthenticated, useAuthStore } from '../store/authStore';
 
 function Layout() {
@@ -6,6 +7,18 @@ function Layout() {
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const mainRef = useRef<HTMLElement>(null);
+  const previousPath = useRef(pathname);
+
+  // After navigating to a new route, move keyboard focus to the main content
+  useEffect(() => {
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname;
+      mainRef.current?.focus();
+    }
+  }, [pathname]);
 
   const handleLogout = () => {
     logout();
@@ -14,7 +27,15 @@ function Layout() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      {/* preventDefault: with HashRouter a plain #anchor would be read as a route */}
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          mainRef.current?.focus();
+        }}
+      >
         Skip to main content
       </a>
       <header className="site-header">
@@ -48,7 +69,7 @@ function Layout() {
           </nav>
         </div>
       </header>
-      <main id="main-content" className="container">
+      <main id="main-content" className="container" ref={mainRef} tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="site-footer">
