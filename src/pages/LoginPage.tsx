@@ -12,7 +12,6 @@ interface LoginErrors {
 }
 
 function validateLogin(username: string, password: string): LoginErrors {
-  usePageTitle('Login');
   const errors: LoginErrors = {};
   if (username.trim().length === 0) {
     errors.username = 'Enter your username.';
@@ -26,6 +25,7 @@ function validateLogin(username: string, password: string): LoginErrors {
 }
 
 function LoginPage() {
+  usePageTitle('Login');
   const login = useAuthStore((state) => state.login);
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
   const navigate = useNavigate();
@@ -41,7 +41,7 @@ function LoginPage() {
   const errors = validateLogin(username, password);
   const isValid = Object.keys(errors).length === 0;
 
-  // Already logged in: no need to see the form
+  
   if (isAuthenticated && !submitting) {
     return <Navigate to={redirectTo} replace />;
   }
