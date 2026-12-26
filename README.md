@@ -146,6 +146,6 @@ I put the simulated token into sessionStorage (which gets cleared when the brows
 ## AI tools declaration
 
 - **Tool used:** Claude (Anthropic)
-- **Purpose:** FILL IN, for example "to guide my planning of the project steps, to review and debug my React and TypeScript code, to explain errors, and to help draft the tests and CSS layouts"
-- **Approximate influence on submitted code:** FILL IN HONESTLY
+- **Purpose:** Used throughout the project as a step-by-step guide and coding assistant: to plan the project structure and build order; to draft the React components, TypeScript types, service layer, Zustand stores, validation and filtering logic, CSS layouts and Vitest tests; to explain and fix errors (for example the GitHub Pages base path, ESLint hook errors and Git/terminal mistakes); and to suggest accessibility improvements.
+- **Approximate influence on submitted code:** Roughly 30% of the code was drafted or suggested by Claude. I typed or pasted it into the project, ran it, tested it in the browser, debugged errors, fixed mistakes such as a duplicated function and misplaced hook calls, and made my own changes. I reviewed the submitted code and can explain how it works.
 - I tested the application, ran the tests, and can explain the submitted code.
